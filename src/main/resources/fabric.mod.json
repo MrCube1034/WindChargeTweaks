@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "wcptweaks",
+  "version": "${version}",
+  "name": "WindCharge&PearlTweaks",
+  "description": "Tweaks the spread and hitboxes of pearls & wind charges, to more closely mimic PvP servers.",
+  "authors": ["MrCube1034"],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/windchargetweaks/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "mod.cube.windchargetweaks.client.WindchargetweaksDataGenerator"
+    ],
+    "main": [
+      "mod.cube.windchargetweaks.Windchargetweaks"
+    ]
+  },
+  "mixins": [
+    "windchargetweaks.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {},
+      "id": "wcptweaks",
+      "name": "WindCharge & Pearl Tweaks",
+      "description": "Tweaks the spread and hitboxes of pearls & wind charges, to more closely mimic PvP servers.",
+      "icon": "assets/windchargetweaks/icon.png",
+      "update_checker": false
+    }
+  }
+}

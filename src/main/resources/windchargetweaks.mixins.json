@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "mod.cube.windchargetweaks.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "WindChargeItemDivergenceMixin",
+    "WindChargeItemHitboxMixin",
+    "PearlItemDivergenceMixin",
+    "PearlItemHitboxMixin"
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
