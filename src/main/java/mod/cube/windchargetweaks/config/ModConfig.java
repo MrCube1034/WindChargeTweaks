@@ -21,7 +21,7 @@ public class ModConfig {
     private static volatile ModConfig instance = new ModConfig();
 
     public float PearlHitboxMultiplier = 1.5f;
-    public float WindChargeHitboxMultiplier = 3.0f;
+    public float WindChargeHitboxMultiplier = 2.0f;
     public float WindChargeDivergence = 0.5f;
     public float PearlDivergence = 0.5f;
 
@@ -53,7 +53,7 @@ public class ModConfig {
         }
     }
 
-    private void sanitize() {
+    public void sanitize() {
         if (!Float.isFinite(PearlHitboxMultiplier) || PearlHitboxMultiplier <= 0.0) {
             PearlHitboxMultiplier = 1.5f;
         }
@@ -61,14 +61,14 @@ public class ModConfig {
             WindChargeDivergence = 0.5f;
         }
         if (!Float.isFinite(WindChargeHitboxMultiplier) || WindChargeHitboxMultiplier <= 0.0) {
-            WindChargeHitboxMultiplier = 3.0f;
+            WindChargeHitboxMultiplier = 2.0f;
         }
         if (!Float.isFinite(PearlDivergence) || PearlDivergence < 0.0f) {
             PearlDivergence = 0.5f;
         }
     }
 
-    private static void save(ModConfig config) {
+    public static void save(ModConfig config) {
         try {
             Files.createDirectories(PATH.getParent());
             Files.writeString(PATH, GSON.toJson(config));

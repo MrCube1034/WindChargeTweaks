@@ -15,6 +15,12 @@
     ],
     "main": [
       "mod.cube.windchargetweaks.Windchargetweaks"
+    ],
+    "client": [
+      "mod.cube.windchargetweaks.client.WindchargetweaksClient"
+    ],
+    "modmenu": [
+      "mod.cube.windchargetweaks.client.clientconfig.ClientConfig"
     ]
   },
   "mixins": [
