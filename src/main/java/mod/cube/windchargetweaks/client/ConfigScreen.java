@@ -1,7 +1,7 @@
 package mod.cube.windchargetweaks.client;
 
 import mod.cube.windchargetweaks.config.ModConfig;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -123,22 +123,22 @@ public class ConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.render(graphics, mouseX, mouseY, partialTick);
 
-        graphics.centeredText(this.font, this.title, this.width / 2, 16, 0xFFFFFFFF);
+        graphics.drawCenteredString(this.font, this.title, this.width / 2, 16, 0xFFFFFFFF);
 
         int labelX = this.width / 2 - 155;
         int startY = 54;
         int rowSpacing = 28;
 
-        graphics.text(this.font, "Pearl Hitbox Multiplier", labelX, startY, 0xFFFFFFFF);
-        graphics.text(this.font, "Wind Charge Hitbox Multiplier", labelX, startY + rowSpacing, 0xFFFFFFFF);
-        graphics.text(this.font, "Wind Charge Divergence", labelX, startY + rowSpacing * 2, 0xFFFFFFFF);
-        graphics.text(this.font, "Pearl Divergence", labelX, startY + rowSpacing * 3, 0xFFFFFFFF);
+        graphics.drawString(this.font, "Pearl Hitbox Multiplier", labelX, startY, 0xFFFFFFFF);
+        graphics.drawString(this.font, "Wind Charge Hitbox Multiplier", labelX, startY + rowSpacing, 0xFFFFFFFF);
+        graphics.drawString(this.font, "Wind Charge Divergence", labelX, startY + rowSpacing * 2, 0xFFFFFFFF);
+        graphics.drawString(this.font, "Pearl Divergence", labelX, startY + rowSpacing * 3, 0xFFFFFFFF);
 
         if (this.minecraft != null && this.minecraft.level != null && !this.minecraft.isLocalServer()) {
-            graphics.centeredText(
+            graphics.drawCenteredString(
                     this.font,
                     Component.literal("Note: Connected to remote server — edits only change your local file."),
                     this.width / 2,
