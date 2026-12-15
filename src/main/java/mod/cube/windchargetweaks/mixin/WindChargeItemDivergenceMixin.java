@@ -1,5 +1,6 @@
 package mod.cube.windchargetweaks.mixin;
 
+import mod.cube.windchargetweaks.Windchargetweaks;
 import mod.cube.windchargetweaks.config.ModConfig;
 import net.minecraft.world.item.WindChargeItem;
 import org.spongepowered.asm.mixin.Mixin;
@@ -10,10 +11,10 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 public class WindChargeItemDivergenceMixin {
 
     @ModifyConstant(
-            method = "asProjectile",
-            constant = @Constant(doubleValue = 0.11485000000000001)
+            method = "use",
+            constant = @Constant(floatValue = 1.0f)
     )
-    private double modifyBetterWindChargeDivergence(double original) {
+    private float modifyBetterWindChargeDivergence(float original) {
         return ModConfig.get().WindChargeDivergence;
     }
 }
